@@ -8,10 +8,13 @@ import { fileURLToPath } from 'node:url'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-const root = path.resolve(__dirname, '..')
+const root = __dirname
 const pidFile = path.join(root, '.studio.pid')
 const logFile = path.join(root, 'studio.log')
-const buildHtml = path.join(root, 'public-studio', 'studio.html')
+const buildHtmlCandidates = [
+  path.join(root, 'public-studio', 'studio.html'),
+  path.join(root, 'studio.html'),
+]
 const port = process.env.PORT || '3000'
 
 function isRunning(pid) {
@@ -41,20 +44,27 @@ function ensurePortAvailable(portToCheck) {
 }
 
 async function openBrowser(url) {
+  const spawnDetached = (command, args) => {
+    const child = spawn(command, args, { detached: true, stdio: 'ignore' })
+    child.on('error', () => {})
+    child.unref()
+  }
+
   const platform = process.platform
   if (platform === 'darwin') {
-    spawn('open', [url], { detached: true, stdio: 'ignore' }).unref()
+    spawnDetached('open', [url])
     return
   }
   if (platform === 'win32') {
-    spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref()
+    spawnDetached('cmd', ['/c', 'start', '', url])
     return
   }
-  spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref()
+  spawnDetached('xdg-open', [url])
 }
 
 async function main() {
-  if (!fs.existsSync(buildHtml)) {
+  const hasBuild = buildHtmlCandidates.some((filepath) => fs.existsSync(filepath))
+  if (!hasBuild) {
     console.error('Build not found. Run install-studio first.')
     process.exit(1)
   }
@@ -72,7 +82,7 @@ async function main() {
   await ensurePortAvailable(port)
 
   const logStream = fs.openSync(logFile, 'a')
-  const child = spawn('node', ['server.studio.js'], {
+  const child = spawn('node', ['server.studio.cjs'], {
     cwd: root,
     detached: true,
     stdio: ['ignore', logStream, logStream],

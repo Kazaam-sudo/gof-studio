@@ -2,4 +2,4 @@
 setlocal
 
 cd /d "%~dp0"
-node scripts\run-studio.mjs
+node run-studio.mjs

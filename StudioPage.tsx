@@ -6,12 +6,12 @@ import {
   type CSSProperties,
 } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import useMediaQuery from './hooks/useMediaQuery'
+import useMediaQuery from './useMediaQuery'
 import {
   poses, outfits, cameras, lighting, skin, video,
   checkConflicts,
   type PromptItem, type Category,
-} from './data'
+} from './index'
 
 // ── Types ──
 interface RefImage {

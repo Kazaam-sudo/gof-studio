@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-const root = path.resolve(__dirname, '..')
+const root = __dirname
 const pidFile = path.join(root, '.studio.pid')
 
 if (!fs.existsSync(pidFile)) {

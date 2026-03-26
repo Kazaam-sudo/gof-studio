@@ -14,7 +14,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: '../public-studio',
+    outDir: 'public-studio',
     emptyOutDir: true,
     rollupOptions: {
       input: path.resolve(__dirname, 'studio.html'),

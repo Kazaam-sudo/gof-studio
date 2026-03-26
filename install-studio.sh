@@ -15,9 +15,6 @@ if ! command -v npm >/dev/null 2>&1; then
 fi
 
 npm install
-cd client
-npm install
 npm run build
-cd ..
 
 echo "Studio localhost package installed and built."
