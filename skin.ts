@@ -1,0 +1,88 @@
+import { PromptItem } from './types'
+
+export const skin: PromptItem[] = [
+  {
+    id: 'oil-and-sweat',
+    category: 'skin',
+    name: 'Oil & Sweat',
+    nameRu: 'Масло и пот',
+    prompt: 'glistening oil and sweat, visible pores, subsurface scattering, goosebumps, water beads on curves, identical skin tone preserved',
+  },
+  {
+    id: 'dry-matte',
+    category: 'skin',
+    name: 'Dry Matte',
+    nameRu: 'Сухая матовая',
+    prompt: 'natural dry matte skin, fine peach fuzz, moles and freckles, pore texture, exact skin tone preserved',
+  },
+  {
+    id: 'wet-shower',
+    category: 'skin',
+    name: 'Wet Shower',
+    nameRu: 'Мокрая душ',
+    prompt: 'wet skin after shower, droplets clinging, hair slicked, steam, flushed, goosebumps, reference skin wet sheen',
+  },
+  {
+    id: 'tan-lines',
+    category: 'skin',
+    name: 'Tan Lines',
+    nameRu: 'Следы загара',
+    prompt: 'tan lines from bikini, sunburn on shoulders, freckles, warm tanned skin, reference tone with tanning',
+  },
+  {
+    id: 'goosebumps',
+    category: 'skin',
+    name: 'Goosebumps',
+    nameRu: 'Мурашки',
+    prompt: 'goosebumps from cold, nipples erect, slight redness, body hair up, reference skin cold texture',
+  },
+  {
+    id: 'lotion-dewy',
+    category: 'skin',
+    name: 'Lotion Dewy',
+    nameRu: 'Лосьон',
+    prompt: 'moisturized dewy glow, smooth texture, slight sheen, healthy, reference tone enhanced',
+  },
+  {
+    id: 'freckled',
+    category: 'skin',
+    name: 'Freckled',
+    nameRu: 'Веснушки',
+    prompt: 'scattered freckles face shoulders chest, sun-kissed, no makeup, authentic, reference with freckles',
+  },
+  {
+    id: 'flushed-aroused',
+    category: 'skin',
+    name: 'Flushed Aroused',
+    nameRu: 'Румянец возбуждение',
+    prompt: 'skin flushed pink from arousal, flush across chest and cheeks, redness where touched, reference tone with flushing',
+  },
+  {
+    id: 'bite-marks',
+    category: 'skin',
+    name: 'Bite Marks',
+    nameRu: 'Следы укусов',
+    prompt: 'light bite marks and hickeys on neck and inner thighs, slight redness around marks, realistic bruise coloring, reference skin with marks',
+  },
+  {
+    id: 'body-hair-natural',
+    category: 'skin',
+    name: 'Body Hair Natural',
+    nameRu: 'Волосы натуральные',
+    prompt: 'natural body hair, unshaved armpits and legs, trimmed pubic hair, realistic natural body, reference skin tone preserved',
+  },
+  {
+    id: 'tattoo-visible',
+    category: 'skin',
+    name: 'Tattoo Visible',
+    nameRu: 'Тату видно',
+    prompt: 'visible tattoos on body, fine line art style, placed on ribcage hip or thigh, realistic ink under skin, reference body with tattoo additions',
+  },
+  {
+    id: 'rope-marks',
+    category: 'skin',
+    name: 'Rope Marks',
+    nameRu: 'Следы верёвок',
+    prompt: 'visible rope marks and indentations on wrists thighs and torso, slight redness from binding, realistic pressure marks, reference skin with rope texture',
+  },
+]
