@@ -17,13 +17,15 @@ app.use(helmet({
 
 app.use(express.json({ limit: "1mb" }));
 
-const studioRoutes = require("./routes/studio");
+const studioRoutes = require("./studio.cjs");
 app.use("/api", studioRoutes);
 
-const client = new OpenAI({
-  baseURL: "https://api.cerebras.ai/v1",
-  apiKey: process.env.CEREBRAS_API_KEY,
-});
+const client = process.env.CEREBRAS_API_KEY
+  ? new OpenAI({
+      baseURL: "https://api.cerebras.ai/v1",
+      apiKey: process.env.CEREBRAS_API_KEY,
+    })
+  : null;
 
 const MODEL = process.env.CEREBRAS_MODEL || "qwen-3-235b-a22b-instruct-2507";
 
@@ -61,6 +63,10 @@ const studioAssistLimiter = rateLimit({
 });
 
 app.post("/api/studio/assist", studioAssistLimiter, async (req, res) => {
+  if (!client) {
+    return res.status(503).json({ error: "AI assistant is not configured" });
+  }
+
   const { message, history, context } = req.body;
   if (!message || typeof message !== "string") {
     return res.status(400).json({ error: "message required" });
@@ -120,7 +126,7 @@ app.get("/studio", (_req, res) => {
   res.redirect("/");
 });
 
-app.get("*", (_req, res) => {
+app.get(/.*/, (_req, res) => {
   if (!fs.existsSync(STUDIO_HTML)) {
     return res.status(503).send("Studio build not found. Run the Studio local build first.");
   }
