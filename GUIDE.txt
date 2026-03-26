@@ -1,0 +1,106 @@
+GOF Studio Localhost - Инструкция
+
+Внутри архива:
+- install-studio.sh / install-studio.bat
+- run-studio.sh / run-studio.bat
+- stop-studio.sh / stop-studio.bat
+
+Приложение открывается по адресу:
+http://localhost:3000
+
+====================
+MAC: ПОШАГОВО
+====================
+
+1. Скачайте архив.
+2. Откройте папку Downloads.
+3. Дважды нажмите на zip-файл.
+4. Появится папка gof-studio-localhost-package.
+
+Если Node.js не установлен:
+1. Откройте браузер.
+2. Перейдите на сайт:
+   https://nodejs.org/en/download
+3. Скачайте macOS Installer (.pkg) для версии 22 или новее.
+4. Дважды нажмите по скачанному .pkg.
+5. Нажимайте Continue / Install до конца установки.
+6. Откройте Terminal:
+   - нажмите Cmd + Space
+   - введите Terminal
+   - нажмите Enter
+7. Проверьте, что Node установлен:
+   node -v
+8. Если видите что-то вроде v22.x.x, все в порядке.
+
+Если macOS блокирует папку из-за карантина:
+1. Откройте Terminal.
+2. Выполните:
+   xattr -dr com.apple.quarantine ~/Downloads/gof-studio-localhost-package
+
+Если .sh-файлы не запускаются:
+1. В Terminal выполните:
+   chmod +x ~/Downloads/gof-studio-localhost-package/*.sh
+
+Установка:
+1. Откройте Terminal.
+2. Выполните:
+   bash ~/Downloads/gof-studio-localhost-package/install-studio.sh
+3. Дождитесь окончания установки.
+
+Запуск:
+1. В Terminal выполните:
+   bash ~/Downloads/gof-studio-localhost-package/run-studio.sh
+2. Откройте браузер и перейдите на:
+   http://localhost:3000
+
+Остановка:
+1. В Terminal выполните:
+   bash ~/Downloads/gof-studio-localhost-package/stop-studio.sh
+
+====================
+WINDOWS: ПОШАГОВО
+====================
+
+1. Скачайте архив.
+2. Откройте папку Downloads.
+3. Нажмите правой кнопкой по zip-файлу.
+4. Выберите Extract All... / Извлечь все...
+5. Появится папка gof-studio-localhost-package.
+
+Если Node.js не установлен:
+1. Откройте браузер.
+2. Перейдите на сайт:
+   https://nodejs.org/en/download
+3. Скачайте Windows Installer (.msi) для версии 22 или новее.
+4. Дважды нажмите по скачанному .msi.
+5. Нажимайте Next до конца установки.
+6. Если увидите пункт Add to PATH, оставьте его включенным.
+7. Откройте Command Prompt:
+   - нажмите Win
+   - введите cmd
+   - нажмите Enter
+8. Проверьте, что Node установлен:
+   node -v
+9. Если видите что-то вроде v22.x.x, все в порядке.
+
+Установка:
+1. Откройте папку gof-studio-localhost-package.
+2. Дважды нажмите install-studio.bat
+3. Дождитесь окончания установки.
+
+Запуск:
+1. Дважды нажмите run-studio.bat
+2. Откройте браузер и перейдите на:
+   http://localhost:3000
+
+Остановка:
+1. Дважды нажмите stop-studio.bat
+
+====================
+ВАЖНО
+====================
+
+- Freepik API key вводится прямо в интерфейсе Studio.
+- Этот localhost-пакет не использует ваш R2.
+- Референсы и результаты хранятся локально на компьютере пользователя.
+- Этот пакет не влияет на ваш Railway production.
